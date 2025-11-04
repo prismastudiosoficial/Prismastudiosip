@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisma Studios: O Futuro da Sua História</title>
+    <!-- Configuração do Tailwind CSS e Font Inter (Tipografia moderna sem serifa) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cor (Baseadas no Logotipo Ciano, Magenta, Roxo, Laranja) */
+        :root {
+            --color-bg-dark: #0A0A1F; /* Azul-Marinho Escuro, base do Dark Mode */
+            --color-text-light: #F0F0FF;
+            --color-neon-cyan: #06B6D4;
+            --color-neon-purple: #8B5CF6;
+            --color-neon-orange: #F97316;
+            --color-gradient: linear-gradient(90deg, #06B6D4 0%, #8B5CF6 50%, #F97316 100%);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Gradiente/Glow no Texto (Essencial para o estilo Futurista/Neon) */
+        .text-neon {
+            background: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px rgba(139, 92, 246, 0.5); /* Efeito glow subtil */
+            line-height: 1.1;
+        }
+
+        /* Botão Principal com Gradiente e Efeito Hover Dinâmico */
+        .btn-prisma {
+            background: var(--color-gradient);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            /* Corner shape for modern look */
+            border-radius: 9999px; /* Rounded-full */
+        }
+        .btn-prisma:hover {
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.7);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .btn-prisma::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            /* Brilho que se move ao fazer hover */
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.1) 100%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: -1;
+        }
+        .btn-prisma:hover::before {
+            transform: translateX(0%);
+        }
+
+        /* Estilo do Card de Serviço Expansível (Seção B) */
+        .service-card {
+            transition: all 0.4s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        .service-card:hover {
+            border-color: var(--color-neon-cyan);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+            transform: translateY(-4px);
+        }
+        /* Aplica o gradiente aos títulos dos cartões */
+        .service-card h3 {
+             background: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Controla a expansão dos detalhes */
+        .service-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+        }
+        .service-card.active .service-details {
+            max-height: 300px; /* Suficiente para o conteúdo */
+            padding-top: 1rem;
+        }
+        .service-card.active .service-icon {
+            transform: rotate(45deg); /* Anima o ícone de + para x */
+        }
+
+        /* Efeito de Fundo (Simulação de Mesh Gradient/Partículas Sutis) */
+        #background-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.15;
+            /* Combinação de gradientes radiais e lineares para textura */
+            background-image: radial-gradient(circle at top left, var(--color-neon-cyan) 0%, transparent 20%),
+                              radial-gradient(circle at bottom right, var(--color-neon-purple) 0%, transparent 20%),
+                              linear-gradient(135deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 800px 800px, 800px 800px, 40px 40px;
+            animation: move-mesh 60s infinite linear;
+        }
+        @keyframes move-mesh {
+            from { background-position: 0 0, 0 0, 0 0; }
+            to { background-position: 800px 800px, -800px -800px, 40px 40px; }
+        }
+
+        /* Estilo da Foto do CEO (Aplicação de filtro moderno/futurista) */
+        .ceo-kapota-image {
+            /* Combinações de filtros para um look 'Kapota moderno' */
+            filter: grayscale(80%) hue-rotate(240deg) brightness(120%) contrast(150%);
+            transition: filter 0.5s ease;
+        }
+        .ceo-kapota-image:hover {
+            filter: none; /* Remove o filtro ao fazer hover */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Fundo Dinâmico Subtil -->
+    <div id="background-mesh"></div>
+
+    <!-- Cabeçalho Fixo (Sticky) -->
+    <header class="sticky top-0 z-50 bg-black/90 backdrop-blur-sm shadow-xl border-b border-purple-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logotipo Prisma Studios -->
+            <a href="#hero" class="text-2xl font-extrabold tracking-tight text-white flex items-center">
+                <!-- Simulação do Logo com Gradiente -->
+                <div class="h-6 w-6 mr-2 rounded-md" style="background: var(--color-gradient);"></div>
+                PRISMA STUDIOS
+            </a>
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#solucoes" class="hover:text-cyan-400 transition duration-300">Serviços</a>
+                <a href="#lideranca" class="hover:text-cyan-400 transition duration-300">Liderança</a>
+                <a href="#orcamento" class="btn-prisma px-4 py-2 text-white text-xs font-bold shadow-lg">ATIVAR PROJETO</a>
+            </nav>
+            <!-- CTA Mobile (Substitui o menu hamburguer) -->
+            <a href="#orcamento" class="md:hidden btn-prisma px-3 py-1.5 text-white text-sm font-bold shadow-lg">
+                Orçamento
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- A. Hero Section (Abertura) -->
+        <section id="hero" class="relative min-h-[85vh] flex items-center justify-center text-center p-6 pt-20">
+            <div class="max-w-4xl mx-auto z-10">
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black mb-6 uppercase text-neon">
+                    PRISMA STUDIOS
+                </h1>
+                <p class="text-3xl sm:text-4xl font-extrabold mb-4 text-white">
+                    Não apenas Capturamos. Criamos o Futuro da Sua História.
+                </p>
+                <p class="text-lg sm:text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                    O Estúdio que Funde Arte Visual, Marketing Digital Estratégico e a Potência da Inteligência Artificial.
+                </p>
+
+                <!-- CTAs de Destaque -->
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#orcamento" class="btn-prisma text-white text-lg font-bold py-3 px-8 uppercase tracking-wider shadow-lg">
+                        ATIVAR O SEU PROJETO
+                    </a>
+                    <a href="#solucoes" class="text-white text-lg font-bold py-3 px-8 rounded-full uppercase tracking-wider border border-white/30 hover:bg-white/10 transition duration-300">
+                        DESCOBRIR SERVIÇOS
+                    </a>
+                </div>
+            </div>
+            <!-- Efeito Visual de Triângulos/Geometria (Simulação Abstrata) -->
+            <div class="absolute inset-0 z-0 opacity-15 overflow-hidden">
+                <div class="absolute w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl -top-20 -left-40 animate-pulse"></div>
+                <div class="absolute w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-3xl -bottom-40 -right-60 animate-pulse delay-500"></div>
+            </div>
+        </section>
+
+        <!-- B. Universo de Soluções (Serviços) -->
+        <section id="solucoes" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-16 text-neon">
+                    O Universo de Soluções da Prisma.
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <!-- Bloco 1: REGISTO & ARTE -->
+                    <div id="service-1" class="service-card rounded-xl p-6 cursor-pointer" onclick="toggleService('service-1')">
+                        <div class="flex items-center space-x-4 mb-3">
+                            <!-- Ícone -->
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.863-1.294A2 2 0 0113.102 4h4.796a2 2 0 011.664.89l.863 1.294A2 2 0 0021 7h.93a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <h3 class="text-2xl font-bold uppercase">REGISTO & ARTE</h3>
+                            <div class="ml-auto text-3xl font-light transform transition duration-300">
+                                <span class="service-icon">+</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mb-4">Capturar momentos e criar narrativas visuais de alta fidelidade e qualidade cinematográfica.</p>
+                        <!-- Detalhes Expansíveis -->
+                        <div class="service-details">
+                            <ul class="list-disc list-inside text-gray-300 space-y-1 pl-4 text-sm">
+                                <li>Fotografia (Eventos, Retratos, Comercial).</li>
+                                <li>Vídeo (Clips, Documentários, Reels & TikTok).</li>
+                                <li>Direção de Arte e Pós-produção Avançada.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 2: CRESCIMENTO & ESTRATÉGIA -->
+                    <div id="service-2" class="service-card rounded-xl p-6 cursor-pointer" onclick="toggleService('service-2')">
+                         <div class="flex items-center space-x-4 mb-3">
+                            <!-- Ícone -->
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            <h3 class="text-2xl font-bold uppercase">CRESCIMENTO & ESTRATÉGIA</h3>
+                            <div class="ml-auto text-3xl font-light transform transition duration-300">
+                                <span class="service-icon">+</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mb-4">Estratégias de marketing digital focadas em dados e expansão visível da sua marca.</p>
+                        <!-- Detalhes Expansíveis -->
+                        <div class="service-details">
+                            <ul class="list-disc list-inside text-gray-300 space-y-1 pl-4 text-sm">
+                                <li>Marketing Digital & Otimização SEO.</li>
+                                <li>Gestão de Redes Sociais 360º.</li>
+                                <li>Publicidade Paga (Google Ads, Meta Ads).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 3: FUTURO & INOVAÇÃO -->
+                    <div id="service-3" class="service-card rounded-xl p-6 cursor-pointer" onclick="toggleService('service-3')">
+                        <div class="flex items-center space-x-4 mb-3">
+                            <!-- Ícone -->
+                            <svg class="w-8 h-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6a1 1 0 011-1h4a1 1 0 011 1v13m-6 0a2 2 0 100-4 2 2 0 000 4zm6 0a2 2 0 100-4 2 2 0 000 4zM10 5a2 2 0 100-4 2 2 0 000 4zM14 5a2 2 0 100-4 2 2 0 000 4zM4 10h16"></path></svg>
+                            <h3 class="text-2xl font-bold uppercase">FUTURO & INOVAÇÃO (IA)</h3>
+                            <div class="ml-auto text-3xl font-light transform transition duration-300">
+                                <span class="service-icon">+</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 mb-4">A vanguarda da tecnologia integrada para otimização e criação de conteúdo escalável.</p>
+                        <!-- Detalhes Expansíveis -->
+                        <div class="service-details">
+                            <ul class="list-disc list-inside text-gray-300 space-y-1 pl-4 text-sm">
+                                <li>Soluções de Conteúdo Otimizado por IA.</li>
+                                <li>Análise Preditiva e Machine Learning Aplicado.</li>
+                                <li>Workflow Automatizado para Média Production.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- C. Liderança e Confiança (CEO) -->
+        <section id="lideranca" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-black/30">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <!-- Imagem do CEO com tratamento futurista -->
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <div class="relative rounded-full border-4 border-purple-500/50 p-1 shadow-2xl shadow-purple-500/40 transform hover:scale-[1.02] transition duration-500">
+                        <!-- Placeholder (substituir pela imagem real de Kapota, tratada) -->
+                        <img src="https://placehold.co/400x400/0A0A1F/8B5CF6?text=KAPOTA" alt="Kapota - CEO da Prisma Studios"
+                             class="ceo-kapota-image w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-full"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x400/0A0A1F/8B5CF6?text=KAPOTA';">
+                        <div class="absolute inset-0 rounded-full border-4 border-white/10 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Texto de Liderança -->
+                <div class="w-full md:w-2/3 text-center md:text-left">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 text-white">
+                        <span class="text-neon">A Visão de Futuro</span>, Liderada por Kapota.
+                    </h2>
+                    <p class="text-lg text-gray-300 mb-6">
+                        Na Prisma Studios, a nossa missão transcende a simples produção. O nosso CEO, **Kapota**, garante que fundimos a criatividade com a mais recente tecnologia e estratégia.
+                        Não somos apenas fornecedores; **somos parceiros que garantem que a sua narrativa chegue mais longe e com maior impacto** em qualquer mercado.
+                    </p>
+                    <p class="text-md font-semibold text-cyan-400">
+                        — Kapota, CEO da Prisma Studios
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. Prova Social/Destaque (Carrossel Simulado de Testemunhos) -->
+        <section id="social" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8">
+             <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-12 text-white">
+                    <span class="text-neon">Prova Social</span> e Destaques
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 shadow-lg hover:border-purple-400 transition duration-300">
+                        <p class="text-5xl text-purple-400 mb-3 font-serif">“</p>
+                        <p class="text-lg italic text-gray-300 mb-4">"O tratamento visual e a estratégia de lançamento foram excecionais. O nosso engajamento disparou."</p>
+                        <p class="text-sm font-semibold text-cyan-400">Ana C., Marca de Moda</p>
+                    </div>
+
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 shadow-lg hover:border-purple-400 transition duration-300">
+                         <p class="text-5xl text-purple-400 mb-3 font-serif">“</p>
+                        <p class="text-lg italic text-gray-300 mb-4">"A fusão de vídeo de alta qualidade com otimização por IA é a fórmula secreta da Prisma. Altamente recomendado."</p>
+                        <p class="text-sm font-semibold text-purple-400">Rui P., Tech Startup</p>
+                    </div>
+
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 shadow-lg hover:border-border-purple-400 transition duration-300">
+                         <p class="text-5xl text-purple-400 mb-3 font-serif">“</p>
+                        <p class="text-lg italic text-gray-300 mb-4">"Eles transformaram o nosso conceito numa obra de arte digital. A melhor equipa que já contratámos em Barcelos."</p>
+                        <p class="text-sm font-semibold text-orange-400">Maria S., Cliente Particular</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- E. Formulário de Orçamento (CTA Secundário) -->
+        <section id="orcamento" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-black/70 border-t border-b border-purple-500/20">
+            <div class="max-w-3xl mx-auto">
+                 <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-12 text-white">
+                    <span class="text-neon">PEDIDO DE ORÇAMENTO PRISMA</span>
+                </h2>
+                <p class="text-xl text-center text-gray-400 mb-10">
+                    Comece o Seu Projeto Connosco. Preencha o formulário e receba uma proposta detalhada.
+                </p>
+
+                <form class="bg-white/5 p-8 sm:p-10 rounded-xl shadow-2xl border border-purple-500/30">
+                    <!-- Nome/Empresa e E-mail -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-300 mb-2">Nome / Nome da Empresa *</label>
+                            <input type="text" id="nome" name="nome" required 
+                                class="w-full p-3 rounded-lg bg-black/50 border border-purple-500/30 focus:ring-cyan-500 focus:border-cyan-500 transition duration-300 text-white" 
+                                placeholder="João Silva / Sua Empresa">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">E-mail de Contacto *</label>
+                            <input type="email" id="email" name="email" required 
+                                class="w-full p-3 rounded-lg bg-black/50 border border-purple-500/30 focus:ring-cyan-500 focus:border-cyan-500 transition duration-300 text-white" 
+                                placeholder="seu.email@exemplo.com">
+                        </div>
+                    </div>
+
+                    <!-- Tipo de Cliente e Localização -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="tipo_cliente" class="block text-sm font-medium text-gray-300 mb-2">Tipo de Cliente *</label>
+                            <select id="tipo_cliente" name="tipo_cliente" required
+                                class="w-full p-3 rounded-lg bg-black/50 border border-purple-500/30 focus:ring-cyan-500 focus:border-cyan-500 transition duration-300 text-white">
+                                <option value="" disabled selected class="bg-black text-gray-500">Selecione</option>
+                                <option value="Particular" class="bg-black text-white">Particular</option>
+                                <option value="Empresarial" class="bg-black text-white">Empresarial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="localizacao" class="block text-sm font-medium text-gray-300 mb-2">Localização</label>
+                            <input type="text" id="localizacao" name="localizacao"
+                                class="w-full p-3 rounded-lg bg-black/50 border border-purple-500/30 focus:ring-cyan-500 focus:border-cyan-500 transition duration-300 text-white" 
+                                placeholder="Barcelos, Portugal / Internacional">
+                        </div>
+                    </div>
+
+                    <!-- Checkboxes de Serviços de Interesse -->
+                    <div class="mb-8">
+                        <label class="block text-sm font-medium text-gray-300 mb-3">Serviços de Interesse (Selecione um ou mais):</label>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <label class="flex items-center space-x-2 text-gray-300">
+                                <input type="checkbox" name="servicos" value="Registo & Arte" class="form-checkbox h-5 w-5 text-cyan-500 bg-black/50 border-gray-600 rounded">
+                                <span>Registo & Arte</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300">
+                                <input type="checkbox" name="servicos" value="Crescimento & Estratégia" class="form-checkbox h-5 w-5 text-purple-500 bg-black/50 border-gray-600 rounded">
+                                <span>Crescimento & Estratégia</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300">
+                                <input type="checkbox" name="servicos" value="Futuro & Inovação (IA)" class="form-checkbox h-5 w-5 text-orange-500 bg-black/50 border-gray-600 rounded">
+                                <span>Futuro & Inovação (IA)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Mensagem/Detalhes do Projeto -->
+                    <div class="mb-8">
+                        <label for="mensagem" class="block text-sm font-medium text-gray-300 mb-2">Mensagem/Detalhes do Projeto *</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required
+                            class="w-full p-3 rounded-lg bg-black/50 border border-purple-500/30 focus:ring-cyan-500 focus:border-cyan-500 transition duration-300 text-white" 
+                            placeholder="Descreva o seu projeto, objetivos e prazos..."></textarea>
+                    </div>
+
+                    <!-- Botão Final -->
+                    <button type="submit" class="btn-prisma w-full text-white text-xl font-bold py-4 px-6 uppercase tracking-wider">
+                        ENVIAR PEDIDO DE ORÇAMENTO
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- F. Localização e Contactos (Footer) -->
+        <footer id="contactos" class="bg-black/90 border-t border-purple-500/10 py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-center md:text-left">
+                
+                <!-- Coluna 1: Branding e Localização -->
+                <div>
+                    <h3 class="text-2xl font-extrabold mb-3 text-neon">PRISMA STUDIOS</h3>
+                    <p class="text-gray-400 mb-2">Base: <span class="text-white font-semibold">Barcelos, Portugal</span></p>
+                    <p class="text-gray-400">Alcance: <span class="text-white font-semibold">Nacional e Internacional</span></p>
+                </div>
+
+                <!-- Coluna 2: Contacto Direto -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Fale Connosco</h3>
+                    <p class="text-gray-400">E-mail de Contacto:</p>
+                    <a href="mailto:byprismastudios@gmail.com" class="text-cyan-400 hover:text-cyan-300 text-lg font-medium transition duration-300">byprismastudios@gmail.com</a>
+                </div>
+
+                <!-- Coluna 3: Navegação Rápida -->
+                <div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Navegação</h3>
+                    <nav class="flex flex-col space-y-2 items-center md:items-start text-gray-400">
+                        <a href="#solucoes" class="hover:text-purple-400 transition duration-300">Serviços</a>
+                        <a href="#orcamento" class="hover:text-purple-400 transition duration-300">Orçamento</a>
+                        <a href="mailto:byprismastudios@gmail.com" class="hover:text-purple-400 transition duration-300">E-mail</a>
+                    </nav>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 text-center text-sm text-gray-500">
+                &copy; 2025 Prisma Studios. Todos os direitos reservados.
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Script para Interatividade (Expansão de Serviços e Feedback do Formulário) -->
+    <script>
+        // Função para expandir/colapsar os cartões de serviço
+        function toggleService(id) {
+            const card = document.getElementById(id);
+            const icon = card.querySelector('.service-icon');
+
+            const isActive = card.classList.contains('active');
+
+            // Colapsa todos os outros cartões primeiro
+            document.querySelectorAll('.service-card').forEach(c => {
+                if (c.id !== id) {
+                    c.classList.remove('active');
+                    c.querySelector('.service-icon').textContent = '+';
+                }
+            });
+
+            // Alterna o estado do cartão clicado
+            if (!isActive) {
+                card.classList.add('active');
+                icon.textContent = 'x';
+            } else {
+                card.classList.remove('active');
+                icon.textContent = '+';
+            }
+        }
+
+        // Simulação de Submissão do Formulário (Feedback UX)
+        document.querySelector('#orcamento form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            
+            submitButton.textContent = 'A processar...';
+            submitButton.classList.add('bg-gray-600', 'cursor-wait');
+            submitButton.classList.remove('btn-prisma');
+
+            // Simulação de 2 segundos de latência
+            setTimeout(() => {
+                // Mensagem de sucesso em um modal personalizado (substitui o alert)
+                const messageBox = document.createElement('div');
+                messageBox.className = 'fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4';
+                messageBox.innerHTML = `
+                    <div class="bg-gradient-to-br from-purple-800 to-cyan-800 p-8 rounded-xl shadow-2xl text-center max-w-sm border-2 border-white/50 animate-pulse">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h4 class="text-2xl font-bold text-white mb-3">Orçamento Recebido!</h4>
+                        <p class="text-gray-200 mb-6">A sua visão está agora no prisma. Entraremos em contacto muito em breve.</p>
+                        <button onclick="this.parentNode.parentNode.remove()" class="bg-white text-gray-900 font-bold py-2 px-6 rounded-full hover:bg-gray-200 transition duration-300">Fechar</button>
+                    </div>
+                `;
+                document.body.appendChild(messageBox);
+                
+                // Reset do formulário e botão
+                form.reset();
+                submitButton.textContent = 'ENVIAR PEDIDO DE ORÇAMENTO';
+                submitButton.classList.remove('bg-gray-600', 'cursor-wait');
+                submitButton.classList.add('btn-prisma');
+
+            }, 2000);
+        });
+        
+    </script>
+</body>
+</html>
